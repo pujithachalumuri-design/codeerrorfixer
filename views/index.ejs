@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Coding Error Analyzer</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="dark-theme">
+    <div class="container">
+        <header>
+            <h1>Daily Coding Error Analyzer</h1>
+            <nav>
+                <% if (userEmail) { %>
+                    <span style="color:var(--text-color); margin-right:1rem; opacity:0.8; font-size:0.9rem;">Logged in as: <%= userEmail %></span>
+                    <a href="/" class="active">Analyze</a>
+                    <a href="/history">History</a>
+                    <a href="/logout">Logout</a>
+                <% } else { %>
+                    <a href="/login">Login</a>
+                    <a href="/signup">Signup</a>
+                <% } %>
+            </nav>
+        </header>
+        <main>
+            <h2>Paste your Java or Python error below:</h2>
+            <form action="/analyze" method="POST">
+                <textarea name="errorText" id="errorText" rows="12" placeholder="e.g., Exception in thread 'main' java.lang.NullPointerException..." required></textarea>
+                <button type="submit">Analyze Error</button>
+            </form>
+        </main>
+    </div>
+</body>
+</html>

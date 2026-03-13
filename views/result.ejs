@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analysis Result</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="dark-theme">
+    <div class="container">
+        <header>
+            <h1>Daily Coding Error Analyzer</h1>
+            <nav>
+                <% if (userEmail) { %>
+                    <span style="color:var(--text-color); margin-right:1rem; opacity:0.8; font-size:0.9rem;">Logged in as: <%= userEmail %></span>
+                    <a href="/">New Analysis</a>
+                    <a href="/history">History</a>
+                    <a href="/logout">Logout</a>
+                <% } else { %>
+                    <a href="/login">Login</a>
+                    <a href="/signup">Signup</a>
+                <% } %>
+            </nav>
+        </header>
+        <main>
+            <div class="result-card">
+                <h2>Error Type: <span class="highlight"><%= errorType %></span></h2>
+                
+                <h3>Explanation</h3>
+                <p><%= explanation %></p>
+                
+                <h3>Suggested Fix</h3>
+                <p><%= fix %></p>
+                
+                <h3>Corrected Code</h3>
+                <pre><code><%= correctedCode %></code></pre>
+            </div>
+            <a href="/" class="btn btn-secondary">Analyze Another Error</a>
+        </main>
+    </div>
+</body>
+</html>

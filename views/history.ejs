@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Error History</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="dark-theme">
+    <div class="container">
+        <header>
+            <h1>Daily Coding Error Analyzer</h1>
+            <nav>
+                <% if (userEmail) { %>
+                    <span style="color:var(--text-color); margin-right:1rem; opacity:0.8; font-size:0.9rem;">Logged in as: <%= userEmail %></span>
+                    <a href="/">Analyze</a>
+                    <a href="/history" class="active">History</a>
+                    <a href="/logout">Logout</a>
+                <% } else { %>
+                    <a href="/login">Login</a>
+                    <a href="/signup">Signup</a>
+                <% } %>
+            </nav>
+        </header>
+        <main>
+            <h2>Past Errors</h2>
+            <div class="history-list">
+                <% if (errors && errors.length > 0) { %>
+                    <% errors.forEach(function(err) { %>
+                        <div class="history-card">
+                            <div class="meta">
+                                <strong><%= typeof err.timestamp === 'string' ? err.timestamp : new Date(err.timestamp).toLocaleString() %></strong>
+                            </div>
+                            <pre class="history-text"><%= err.errorText %></pre>
+                        </div>
+                    <% }); %>
+                <% } else { %>
+                    <div class="empty-state">
+                        <p>No past errors found in the database.</p>
+                    </div>
+                <% } %>
+            </div>
+        </main>
+    </div>
+</body>
+</html>
